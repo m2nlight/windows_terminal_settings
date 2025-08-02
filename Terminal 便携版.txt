@@ -1,0 +1,4 @@
+https://github.com/microsoft/terminal/releases
+1. 下载 .zip 文件
+2. 解压后，在 Windows Terminal.exe 目录建立 .portable 文件
+3. 第一次启动，会创建 settings 目录，若备份设置，可备份此目录

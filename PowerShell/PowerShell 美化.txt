@@ -1,0 +1,56 @@
+PowerShell
+https://github.com/PowerShell/PowerShell/releases
+https://learn.microsoft.com/zh-cn/powershell/
+oh-my-posh
+https://github.com/JanDeDobbeleer/oh-my-posh/releases/
+https://ohmyposh.dev/docs/migrating
+
+~~~~~~
+美  化
+~~~~~~
+1. 设置 Windows Terminal，默认值/外观、字体：MesloLGS NF
+
+2. 进入 PowerShell，安装和配置模块
+在线安装最新版
+// Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+winget install JanDeDobbeleer.OhMyPosh -s winget
+// winget upgrade JanDeDobbeleer.OhMyPosh -s winget
+直接运行已下载的 install-amd64.exe 安装
+
+然后将 (Get-Command oh-my-posh).Source 返回路径，加入反病毒软件。
+
+3. 重新进入 PowerShell，设置一个主题
+oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\jandedobbeleer.omp.json"
+主题默认位置 %localappdata%\Programs\oh-my-posh\themes
+3.5 查看所有主题样式的方法，输入命令： Get-PoshThemes ，或者访问网站：https://ohmyposh.dev/docs/themes/ 
+    设置主题 Set-PoshThemes montys
+        或者 oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\montys.omp.json" | Invoke-Expression
+                                  对应路径是 %localappdata%\Programs\oh-my-posh\themes
+    * 若出现错误：Get-PSReadLineKeyHandler : 找不到与参数名称“Key”匹配的参数
+      要么忽略，要么在管理员的 PowerShell 中尝试修复：Install-Module PsReadLine -Force
+    * 若重启后主题未发生变化，可参考下一步，将 --config "$env:POSH_THEMES_PATH\montys.omp.json" 参数写入启动配置文件中。
+
+4. 修改启动配置文件，自动加载 on-my-posh
+notepad $PROFILE
+若无此文件，请创建一个，或者用命令创建此文件，再修改
+New-Item -Path $PROFILE -Type File -Force
+notepad $PROFILE
+
+添加内容
+oh-my-posh init pwsh | Invoke-Expression
+或者
+oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\jandedobbeleer.omp.json"
+保存
+加载设置
+. $PROFILE
+
+5. 重新进入 PowerShell 可看见新效果
+
+~~~~~~
+其  他
+~~~~~~
+禁用更新通知
+环境变量 POWERSHELL_UPDATECHECK，可设置为 Off 或者 Default（约 24 小时检查一次）
+[System.Environment]::SetEnvironmentVariable('POWERSHELL_UPDATECHECK', 'Off', 'User')
+$env:POWERSHELL_UPDATECHECK = 'Off'
+echo $env:POWERSHELL_UPDATECHECK
